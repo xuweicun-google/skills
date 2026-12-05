@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "中文标书格式示例，请以实际招标要求为准",
+  "fonts": {"east_asia": "宋体", "latin": "Times New Roman", "bold": false},
+  "table": {"first_line_indent": 0},
+  "headings": {
+    "levels": [
+      {"level": 1, "num_format": "chineseCounting", "num_text": "（%1）", "size_pt": 16, "indent_twips": 1080},
+      {"level": 2, "num_format": "decimal", "num_text": "%2.", "size_pt": 14, "indent_twips": 420},
+      {"level": 3, "num_format": "decimal", "num_text": "（%3）", "size_pt": 12, "indent_twips": 720},
+      {"level": 4, "num_format": "decimal", "num_text": "%4）", "size_pt": 12, "indent_twips": 480},
+      {"level": 5, "num_format": "decimalEnclosedCircle", "num_text": "%5", "size_pt": 12, "indent_twips": 360},
+      {"level": 6, "num_format": "lowerLetter", "num_text": "%6.", "size_pt": 12, "indent_twips": 360},
+      {"level": 7, "num_format": "lowerLetter", "num_text": "%7）", "size_pt": 12, "indent_twips": 480}
+    ]
+  },
+  "captions": {"table_label": "表", "figure_label": "图", "table_position": "above", "figure_position": "below"},
+  "fragments": {"max_chars": 20}
+}

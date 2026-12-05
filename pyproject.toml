@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tender-docx-tools"
+version = "0.2.0"
+description = "Configurable DOCX tender checks, revisions, catalogs and response tables for Agents"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["lxml>=4.9,<7"]
+
+[project.scripts]
+tender-docx = "tender_docx.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tender_docx*"]

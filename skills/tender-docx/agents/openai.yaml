@@ -1,0 +1,6 @@
+interface:
+  display_name: "标书检查、修订与生成"
+  short_description: "检查和修订标书格式，生成图表目录及带章节引用的星号应答表"
+  default_prompt: "使用 $tender-docx 检查或修订标书，并按要求生成图表目录和星号应答表，保留原件。"
+policy:
+  allow_implicit_invocation: true

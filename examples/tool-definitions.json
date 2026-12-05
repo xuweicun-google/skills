@@ -1,0 +1,96 @@
+[
+  {
+    "name": "check_tender",
+    "description": "只读检查已授权的本地 DOCX，返回格式问题、章节和图表清单及源文件 SHA256。不能证明全部招标合规。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "document_path": {
+          "type": "string",
+          "description": "宿主已授权访问的本地 DOCX 路径"
+        },
+        "requirements": {
+          "type": "object",
+          "description": "schema_version=1 的标书格式配置，字段见工具 API 说明"
+        }
+      },
+      "required": [
+        "document_path",
+        "requirements"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "modify_tender",
+    "description": "按已确认规则和明确编辑计划另存修订稿及原件快照；当前源 SHA256 必须匹配最近一次检查，禁止覆盖现有输出。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "document_path": {
+          "type": "string"
+        },
+        "requirements": {
+          "type": "object"
+        },
+        "new_output_directory": {
+          "type": "string",
+          "description": "宿主授权目录内尚不存在的结果目录"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "最近一次 check_tender 的 source.sha256"
+        },
+        "edits": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "可选，绑定同一 source_sha256 的明确编辑计划；不从 warning 自动生成删除"
+        }
+      },
+      "required": [
+        "document_path",
+        "requirements",
+        "new_output_directory",
+        "source_sha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "generate_tender",
+    "description": "读取已授权的技术标与招标文件 DOCX，另存带图表目录的技术标副本、星号必答项应答表和 JSON 清单。未找到实际应答的条目标为待补充应答。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technical_path": {
+          "type": "string",
+          "description": "已保存的技术标 DOCX 路径"
+        },
+        "solicitation_path": {
+          "type": "string",
+          "description": "含 ★ 必答项的招标文件 DOCX 路径"
+        },
+        "new_output_directory": {
+          "type": "string",
+          "description": "宿主授权目录内尚不存在的结果目录"
+        },
+        "config": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "可选生成配置，含引用模板、题注标签、源 SHA256 与明确证据映射。字段见技能生成说明"
+        }
+      },
+      "required": [
+        "technical_path",
+        "solicitation_path",
+        "new_output_directory"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
