@@ -5,6 +5,7 @@
 | [technical-diagram-style](skills/technical-diagram-style/SKILL.md) | 投标与技术架构图、流程图及闭环图。包含参考图和可编辑 SVG。 |
 | [fireworks-tech-graph](skills/fireworks-tech-graph/SKILL.md) | 支持技术图件的模板、校验、渲染和导出。带完整运行资源及上游 MIT 许可证。 |
 | [tender-docx](skills/tender-docx/SKILL.md) | 本地检查和修订投标 DOCX，管理自动题注、图表目录及条款应答表。 |
+| [gcp-gpu-l4-setup](skills/gcp-gpu-l4-setup/SKILL.md) | 在 Google Cloud 上申请 GPU 配额，并在 L4 虚拟机上部署 Python/CUDA 环境。 |
 
 ## 使用
 
